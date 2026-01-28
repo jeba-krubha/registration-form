@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Registration Portal</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<style>
+    :root {
+    --primary-color: #2563eb;
+    --error-color: #dc2626;
+    --bg-color: #161718;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    padding: 100px;
+}
+
+.form-container {
+    background: rgb(245, 247, 248);
+    padding: 5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+
+label { display: blue; margin-bottom: 0.5rem; font-weight: 600; }
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+button {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover { background: #1d4ed8; }
+
+.error-msg { color: var(--error-color); font-size: 0.8rem; }
+.error-border { border-color: var(--error-color); }
+.hidden { display: none; }
+/* Layout improvements */
+fieldset {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+legend {
+    font-weight: bold;
+    color: #081cf3;
+    padding: 0 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.grid-row {
+    display: grey;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: inherit;
+}
+
+/* Responsive adjustment */
+@media (max-width: 600px) {
+    .grid-row { grid-template-columns: 1fr; }
+}
+
+</style>
+<body>
+<div class="form-container">
+    <header>
+        <h2>Student Enrollment Portal</h2>
+        <p>Complete all 3 sections to submit your application.</p>
+    </header>
+
+    <form id="registrationForm">
+        <fieldset>
+            <legend>Personal Information</legend>
+            <div class="grid-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male"> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                    <label><input type="radio" name="gender" value="other"> Other</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Contact & Address</legend>
+            <div class="grid-row">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="123-456-7890" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Street Address</label>
+                <input type="text" id="address" required>
+            </div>
+            <div class="grid-row">
+                <input type="text" id="city" placeholder="City" required>
+                <input type="text" id="zip" placeholder="Zip Code" required>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Academic Background</legend>
+            <div class="form-group">
+                <label>High School/Previous College</label>
+                <input type="text" id="school" required>
+            </div>
+            <div class="grid-row">
+                <div class="form-group">
+                    <label>Cumulative GPA</label>
+                    <input type="number" id="gpa" step="0.01" min="0" max="4.0" required>
+                </div>
+                <div class="form-group">
+                    <label>Intended Major</label>
+                    <select id="major" required>
+                        <option value="">Select...</option>
+                        <option value="CS">Computer Science</option>
+                        <option value="ENG">Engineering</option>
+                        <option value="MED">Pre-Med</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Personal Statement (Short Essay)</label>
+                <textarea id="essay" rows="4" placeholder="Tell us about your goals..."></textarea>
+            </div>
+        </fieldset>
+
+        <button type="submit" id="submitBtn">Submit Final Application</button>
+    </form>
+</div>
+       
+    <script >
+
+   document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Collect all data into one object
+    const formData = {
+        fullName: document.getElementById('fullName').value,
+        dob: document.getElementById('dob').value,
+        gender: document.querySelector('input[name="gender"]:checked')?.value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        zip: document.getElementById('zip').value,
+        school: document.getElementById('school').value,
+        gpa: document.getElementById('gpa').value,
+        major: document.getElementById('major').value,
+        essay: document.getElementById('essay').value
+    };
+
+    // Professional Logging
+    console.log("Applicant Data Received:", formData);
+
+    // Simple visual feedback
+    const btn = document.getElementById('submitBtn');
+    btn.style.backgroundColor = "#16a34a"; // Green for success
+    btn.innerText = "Application Sent!";
+    
+    alert("Thank you, " + formData.fullName + "! Your application has been logged.");
+});
+</script>
+       
+
+    
+</body>
+</html>
